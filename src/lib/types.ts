@@ -19,3 +19,35 @@ export type Category = {
   name:string;
   slug: string;
 };
+
+export type OrderItem = {
+  productId: string;
+  name: string;
+  price: number;
+  size: string;
+  quantity: number;
+};
+
+export type CustomerInfo = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  address: string;
+  city: string;
+  zip: string;
+};
+
+export type Order = {
+  id: string;
+  customer: CustomerInfo;
+  items: OrderItem[];
+  subtotal: number;
+  shipping: number;
+  total: number;
+  paymentMethod: 'stripe' | 'bank_transfer' | 'easypaisa_jazzcash' | 'cod';
+  paymentStatus: 'Pending' | 'Paid' | 'Failed';
+  orderStatus: 'Pending' | 'Processing' | 'Completed' | 'Cancelled';
+  createdAt: string;
+  stripeSessionId?: string;
+};

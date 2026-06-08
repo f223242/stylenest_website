@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, type ReactNode, useCallback } from 'react';
+import { createContext, useContext, useState, type ReactNode, useCallback, useEffect } from 'react';
 import { type CartItem, type Product } from '@/lib/types';
 
 interface CartContextType {
@@ -15,6 +15,32 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Load cart from localStorage on mount
+  useEffect(() => {
+    try {
+      const savedCart = localStorage.getItem('stylenest_cart');
+      if (savedCart) {
+        setCart(JSON.parse(savedCart));
+      }
+    } catch (e) {
+      console.error('Error loading cart from localStorage:', e);
+    } finally {
+      setIsLoaded(true);
+    }
+  }, []);
+
+  // Save cart to localStorage on changes
+  useEffect(() => {
+    if (isLoaded) {
+      try {
+        localStorage.setItem('stylenest_cart', JSON.stringify(cart));
+      } catch (e) {
+        console.error('Error saving cart to localStorage:', e);
+      }
+    }
+  }, [cart, isLoaded]);
 
   const addToCart = useCallback((product: Product, size: string) => {
     setCart((prevCart) => {

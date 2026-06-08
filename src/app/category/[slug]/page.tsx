@@ -3,18 +3,19 @@ import { notFound } from 'next/navigation';
 import ProductCard from '@/components/product-card';
 
 interface CategoryPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
-export default function CategoryPage({ params }: CategoryPageProps) {
-  const category = getCategoryBySlug(params.slug);
+export default async function CategoryPage({ params }: CategoryPageProps) {
+  const { slug } = await params;
+  const category = getCategoryBySlug(slug);
   if (!category) {
     notFound();
   }
 
-  const products = getProducts(params.slug);
+  const products = getProducts(slug);
 
   return (
     <div className="space-y-8">
@@ -31,4 +32,4 @@ export default function CategoryPage({ params }: CategoryPageProps) {
       )}
     </div>
   );
-}
+}
